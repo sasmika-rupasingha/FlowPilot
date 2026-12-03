@@ -1,0 +1,30 @@
+# Local development: database + API. Run the frontend with `npm run dev` (it proxies /api to the API).
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: flowpilot
+      POSTGRES_PASSWORD: flowpilot
+      POSTGRES_DB: flowpilot
+    ports:
+      - "127.0.0.1:5434:5432"
+    volumes:
+      - flowpilot-db:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U flowpilot"]
+      interval: 3s
+      retries: 20
+
+  api:
+    build: ./backend
+    env_file: .env
+    environment:
+      FLOWPILOT_DATABASE_URL: postgresql+psycopg://flowpilot:flowpilot@db:5432/flowpilot
+    ports:
+      - "127.0.0.1:8002:8000"
+    depends_on:
+      db:
+        condition: service_healthy
+
+volumes:
+  flowpilot-db:

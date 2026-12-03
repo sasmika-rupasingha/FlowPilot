@@ -1,0 +1,40 @@
+/* FlowPilot theme: same variable names as every app using the shared UI kit, FlowPilot's own values. */
+
+:root {
+  --paper: #f1f2ec;
+  --paper-2: #e6e8de;
+  --accent: #3d6600;
+  --accent-deep: #2c4a00;
+  --accent-wash: #e1ebcf;
+  --ink: #1d2318;
+  --ink-muted: #777f6e;
+  --ink-soft: #4b5443;
+  --warm: #e9a23b;
+  --warm-ink: #8a4f06;
+  --warm-wash: #f8ead2;
+  --white: #fff;
+  --line: #dfe2d6;
+  --line-strong: #c9cdbd;
+  --serif: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --sans: "Manrope", ui-sans-serif, system-ui, sans-serif;
+  --fs-root: 15.5px;
+  --s1: .25rem;
+  --s2: .5rem;
+  --s3: .75rem;
+  --s4: 1rem;
+  --s5: 1.5rem;
+  --s6: 2rem;
+  --s7: 3rem;
+  --s8: 4.5rem;
+  --r-sm: 6px;
+  --r: 10px;
+  --r-lg: 14px;
+  --shadow: 0 1px 0 #1d23180a, 0 14px 32px -22px #1d23184d;
+  --shadow-lift: 0 22px 50px -26px #1d231873;
+  --ease: cubic-bezier(.2, .7, .2, 1);
+  --sidebar: 228px;
+}
+
+html[data-text=large] {
+  --fs-root: 18px;
+}
